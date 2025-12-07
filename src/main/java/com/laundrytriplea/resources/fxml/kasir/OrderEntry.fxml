@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" stylesheets="@/css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.laundrytriplea.controllers.kasir.OrderController">
+   <left>
+      <VBox fx:id="sidebar" styleClass="sidebar-pane" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../img/kasir_icon.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="sidebar-role-title" text="KASIR">
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </Label>
+            <Button onAction="#showDashboard" styleClass="sidebar-menu-item" text="Dashboard">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../img/home_icon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="orderButton" styleClass="sidebar-menu-item:selected" text="Order">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../img/order_icon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <VBox alignment="TOP_LEFT" styleClass="main-content-area" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="form-title" text="Pencatatan Order Laundry Sepatu" />
+            <Label text="Lengkapi data order berikut ini">
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </Label>
+            <GridPane hgap="20.0" vgap="15.0">
+              <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label styleClass="form-section-title" text="Data Pelanggan" GridPane.columnSpan="2" />
+
+                  <Label styleClass="form-input-label" text="Nama Pelanggan" GridPane.rowIndex="1" />
+                  <TextField fx:id="namaPelangganField" promptText="Ketik Nama Pelanggan..." styleClass="order-input-field" GridPane.rowIndex="2" />
+                  
+                  <Label styleClass="form-input-label" text="Nomor Telepon Pelanggan" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="noTelpField" promptText="Nomor Telepon Pelanggan" styleClass="order-input-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  
+                  <Label styleClass="form-section-title" text="Data Order" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+                  
+                  <Label styleClass="form-input-label" text="Kasir yang melayani" GridPane.rowIndex="4" />
+                  <TextField fx:id="kasirField" editable="false" promptText="Achmad (Anda)" styleClass="order-input-field" GridPane.rowIndex="5" />
+                  
+                  <Label styleClass="form-input-label" text="Tanggal Masuk" GridPane.rowIndex="6" />
+                  <DatePicker fx:id="tglMasukPicker" prefHeight="35.0" prefWidth="250.0" styleClass="order-input-field" GridPane.rowIndex="7" />
+                  
+                  <Label styleClass="form-input-label" text="Perkiraan Tanggal Selesai" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <DatePicker fx:id="tglSelesaiPicker" prefHeight="35.0" prefWidth="250.0" styleClass="order-input-field" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                  
+                  <Label styleClass="form-input-label" text="Jumlah Sepatu (Pasang)" GridPane.rowIndex="8" />
+                  <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.rowIndex="9">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#decreaseQty" styleClass="qty-button-minus" text="-" />
+                        <TextField fx:id="qtyField" alignment="CENTER" editable="false" prefHeight="40.0" prefWidth="60.0" styleClass="order-input-field" text="1" />
+                        <Button mnemonicParsing="false" onAction="#increaseQty" styleClass="qty-button-plus" text="+" />
+                     </children>
+                  </HBox>
+                  
+                  <Label styleClass="form-input-label" text="Metode Pembayaran" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                  <ComboBox fx:id="metodePembayaranBox" prefHeight="35.0" prefWidth="250.0" styleClass="order-input-field" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                  
+               </children>
+            </GridPane>
+            <Label fx:id="perkiraanTotalLabel" alignment="CENTER" contentDisplay="CENTER" styleClass="perkiraan-total" text="PERKIRAAN TOTAL BIAYA : Rp 30.000">
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#handleOrderEntry" styleClass="detail-order-button" text="ISI DETAIL ORDER">
+               <VBox.margin>
+                  <Insets alignment="CENTER" top="20.0" />
+               </VBox.margin>
+            </Button>
+             <Label fx:id="errorLabel" text="" textFill="RED">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
+         </children>
+      </VBox>
+   </center>
+   <right>
+      <ImageView fitHeight="80.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="TOP_RIGHT">
+         <image>
+            <Image url="@../../img/logo_laundry_triple_a.png" />
+         </image>
+         <BorderPane.margin>
+            <Insets right="20.0" top="20.0" />
+         </BorderPane.margin>
+      </ImageView>
+   </right>
+</BorderPane>
